@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地域コイン企画書 — 甲州市朝市</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&family=Bebas+Neue&family=Space+Grotesk:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --amber: #c8b4f0;
+  --amber-light: #e8dcff;
+  --amber-pale: #f3eeff;
+  --green: #3dce82;
+  --green-dark: #1fa85e;
+  --yellow: #FFFF00;
+  --ink: #0f0f0f;
+  --white: #ffffff;
+  --muted: #666;
+  --paper: #e8dcff;
+  --red: #C0392B;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  background: var(--amber-pale);
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.page-wrapper {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 0 80px;
+}
+
+/* HERO */
+.hero {
+  background: #3dce82;
+  border-bottom: 3px solid var(--ink);
+  padding: 32px 24px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: 'COIN';
+  position: absolute;
+  right: -8px;
+  bottom: -12px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 110px;
+  color: rgba(0,0,0,0.07);
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: 0.04em;
+}
+.hero-badge {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--yellow);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  margin-bottom: 16px;
+}
+.hero-eyebrow {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.45);
+  margin-bottom: 8px;
+}
+.hero-title {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-weight: 900;
+  font-size: clamp(32px, 8vw, 52px);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.hero-title em {
+  font-style: normal;
+}
+.hero-title-ja {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-weight: 900;
+  font-size: clamp(26px, 6.5vw, 40px);
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin-top: 6px;
+  margin-bottom: 12px;
+}
+.hero-sub {
+  font-family: 'Caveat', cursive;
+  font-size: 17px;
+  color: rgba(0,0,0,0.55);
+  margin-top: 8px;
+}
+.hero-meta {
+  display: flex;
+  gap: 24px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.hero-meta-item { display: flex; flex-direction: column; gap: 2px; }
+.meta-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: rgba(0,0,0,0.4);
+}
+.meta-value {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* TOC */
+.toc {
+  background: var(--white);
+  border: 2.5px solid var(--ink);
+  border-top: none;
+  padding: 16px 20px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  border-bottom: 3px solid var(--ink);
+}
+.toc-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.toc-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 2px solid var(--ink);
+  padding: 4px 10px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--amber-pale);
+  transition: background 0.1s;
+}
+.toc-item:hover { background: var(--amber-light); }
+.toc-num { font-size: 9px; opacity: 0.4; }
+
+/* CONTENT */
+.content { padding: 0 24px; }
+
+/* SECTION */
+.section { margin-top: 40px; }
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 2.5px solid var(--ink);
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+.section-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  line-height: 1;
+  color: #e8dcff;
+  -webkit-text-stroke: 2px var(--ink);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+.section-title small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+/* BODY TEXT */
+.body-text {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+.body-text strong { font-weight: 700; }
+
+/* ORIGIN FLOW */
+.origin-flow {
+  border: 2.5px solid var(--ink);
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--ink);
+  margin-bottom: 16px;
+}
+.origin-step {
+  display: flex;
+  border-bottom: 2px solid var(--ink);
+}
+.origin-step:last-child { border-bottom: none; }
+.origin-icon {
+  width: 52px;
+  min-height: 100%;
+  background: var(--amber-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  flex-shrink: 0;
+  border-right: 2px solid var(--ink);
+  text-align: center;
+}
+.origin-body { padding: 14px 16px; flex: 1; }
+.origin-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.origin-text { font-size: 14px; line-height: 1.7; }
+.origin-text strong { font-weight: 700; }
+
+/* CONCEPT GRID */
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  margin-bottom: 16px;
+}
+.concept-card { background: var(--white); padding: 20px; }
+.concept-card:first-child { border-right: 2px solid var(--ink); }
+.concept-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+.concept-title {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.concept-body { font-size: 12px; font-weight: 400; color: var(--muted); line-height: 1.75; }
+
+/* STEP BLOCKS */
+.steps {
+  border: 2.5px solid var(--ink);
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--ink);
+  margin-bottom: 20px;
+}
+.step {
+  display: flex;
+  border-bottom: 2px solid var(--ink);
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  width: 44px;
+  min-height: 100%;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--white);
+  flex-shrink: 0;
+  border-right: 2px solid var(--ink);
+}
+.step-body { padding: 14px 16px; flex: 1; }
+.step-action {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+.step-detail { font-size: 13px; font-weight: 400; color: var(--muted); line-height: 1.7; }
+
+/* HIGHLIGHT */
+.highlight {
+  border: 2px solid var(--ink);
+  border-left: 5px solid var(--amber);
+  background: var(--amber-pale);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.highlight p { font-size: 14px; line-height: 1.85; }
+.highlight strong { font-weight: 700; }
+
+/* MECH TABLE */
+.mech-table {
+  border: 2.5px solid var(--ink);
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--ink);
+  margin-bottom: 20px;
+}
+.mech-row { display: flex; border-bottom: 2px solid var(--ink); }
+.mech-row:last-child { border-bottom: none; }
+.mech-key {
+  width: 130px;
+  flex-shrink: 0;
+  background: var(--amber-pale);
+  border-right: 2px solid var(--ink);
+  padding: 12px 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+}
+.mech-val { padding: 12px 14px; font-size: 13px; font-weight: 400; line-height: 1.7; flex: 1; }
+.mech-val strong { font-weight: 700; }
+
+/* NOTE / WARN / TIP */
+.note {
+  border: 2px solid var(--ink);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  background: var(--amber-pale);
+}
+.note-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.note-text { font-size: 13px; font-weight: 400; line-height: 1.7; }
+
+.warn {
+  border: 2px solid var(--red);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  background: #FDF0EE;
+}
+.warn-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+.warn-text { font-size: 13px; font-weight: 400; line-height: 1.7; color: #7A2020; }
+.warn-text strong { font-weight: 700; }
+
+.tip {
+  border: 2px solid var(--ink);
+  border-left: 5px solid var(--green);
+  background: rgba(42,175,111,0.07);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+.tip-text { font-size: 13px; font-weight: 400; line-height: 1.7; }
+
+/* NEXT GRID */
+.next-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  margin-bottom: 20px;
+}
+.next-card { background: var(--white); padding: 18px 16px; }
+.next-card:not(:last-child) { border-right: 2px solid var(--ink); }
+.next-tag {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+.next-title {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+.next-body { font-size: 11px; font-weight: 400; color: var(--muted); line-height: 1.7; }
+
+/* CAVEAT / HANDWRITTEN */
+.caveat-note {
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  color: var(--muted);
+  padding: 4px 0 12px;
+}
+
+/* IDEA NOTE */
+.idea-note {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.idea-icon { font-size: 15px; flex-shrink: 0; }
+.idea-text {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+/* DIVIDER / FOOTER */
+.divider { height: 3px; background: var(--ink); margin: 40px 0 0; }
+.footer {
+  background: var(--ink);
+  color: var(--white);
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.footer-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 4px;
+}
+.footer-main {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.1em;
+  color: #e8dcff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 560px) {
+  .concept-grid { grid-template-columns: 1fr; }
+  .concept-card:first-child { border-right: none; border-bottom: 2px solid var(--ink); }
+  .next-grid { grid-template-columns: 1fr; }
+  .next-card:not(:last-child) { border-right: none; border-bottom: 2px solid var(--ink); }
+  .mech-key { width: 100px; font-size: 10px; }
+}
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Draft v0.1 — 2026</div>
+    <div class="hero-eyebrow">かつぬま朝市 / KATSUNUMA MORNING MARKET</div>
+    <div class="hero-title"><em>LOCAL COIN</em></div>
+    <div class="hero-title-ja">地域コイン企画書</div>
+    <div class="hero-sub">朝市の謎解きから生まれた、地域に根ざすお金のしくみ。</div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="meta-label">AREA</span>
+        <span class="meta-value">甲州市</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="meta-label">SCALE</span>
+        <span class="meta-value">100店舗未満</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="meta-label">STATUS</span>
+        <span class="meta-value">構想・共有フェーズ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <span class="toc-label">CONTENTS</span>
+    <a href="#origin" class="toc-item"><span class="toc-num">01</span> はじまり</a>
+    <a href="#concept" class="toc-item"><span class="toc-num">02</span> コンセプト</a>
+    <a href="#mechanism" class="toc-item"><span class="toc-num">03</span> しくみ</a>
+    <a href="#why" class="toc-item"><span class="toc-num">04</span> なぜ成立するか</a>
+    <a href="#faq" class="toc-item"><span class="toc-num">05</span> FAQ</a>
+    <a href="#next" class="toc-item"><span class="toc-num">06</span> 次にやること</a>
+  </div>
+
+  <div class="content">
+
+    <!-- 01 ORIGIN -->
+    <div class="section" id="origin">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div class="section-title">
+          <small>ORIGIN / はじまり</small>
+          この企画が生まれた経緯
+        </div>
+      </div>
+
+      <div class="origin-flow">
+        <div class="origin-step">
+          <div class="origin-icon">START</div>
+          <div class="origin-body">
+            <div class="origin-tag">TRIGGER</div>
+            <div class="origin-text">地元の朝市に<strong>謎解きゲームを出店</strong>して地域貢献したい、が出発点。</div>
+          </div>
+        </div>
+        <div class="origin-step">
+          <div class="origin-icon">?</div>
+          <div class="origin-body">
+            <div class="origin-tag">QUESTION</div>
+            <div class="origin-text">謎解きの<strong>景品をどうするか</strong>という問いが生まれた。</div>
+          </div>
+        </div>
+        <div class="origin-step">
+          <div class="origin-icon">→</div>
+          <div class="origin-body">
+            <div class="origin-tag">IDEA</div>
+            <div class="origin-text">景品を<strong>朝市で使えるコイン</strong>にする。それが地域に循環するお金になれば面白い。</div>
+          </div>
+        </div>
+        <div class="origin-step">
+          <div class="origin-icon">◎</div>
+          <div class="origin-body">
+            <div class="origin-tag">VISION</div>
+            <div class="origin-text">将来的には朝市全体、さらに<strong>地域の参加店舗</strong>でも使えるエコシステムへ。</div>
+          </div>
+        </div>
+      </div>
+      <div class="caveat-note">ちいさな景品の話が、気づいたらお金の話になってた。</div>
+    </div>
+
+    <!-- 02 CONCEPT -->
+    <div class="section" id="concept">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div class="section-title">
+          <small>CONCEPT / コンセプト</small>
+          このコインが持つ2つの顔
+        </div>
+      </div>
+
+      <p class="body-text">ただの「使えるポイント」ではない。<strong>地域経済の循環</strong>と、<strong>お金の仕組みを学ぶ教材</strong>という2つの機能が同時に宿っている。</p>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <div class="concept-label">ECONOMY</div>
+          <div class="concept-title">地域内<br>経済循環</div>
+          <div class="concept-body">朝市で生まれたコインが地域の店舗をめぐり、また朝市に戻ってくる。外に漏れにくいお金の流れをつくる。</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-label">EDUCATION</div>
+          <div class="concept-title">お金のしくみ<br>を学ぶ</div>
+          <div class="concept-body">信用通貨と金本位制的な発行ルール、両方の要素を統合した設計。使いながらお金の本質に触れられる。</div>
+        </div>
+      </div>
+
+      <div class="highlight">
+        <p>コインの素材は<strong>木製または地域素材・アップサイクル素材</strong>を想定。素材そのものが「地域のものを使う」というメッセージになる。受け取った瞬間に思想が伝わる。</p>
+      </div>
+    </div>
+
+    <!-- 03 MECHANISM -->
+    <div class="section" id="mechanism">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div class="section-title">
+          <small>MECHANISM / しくみ</small>
+          コインはどうやって生まれ、流れるか
+        </div>
+      </div>
+
+      <p class="body-text">核心は、<strong>現金と等価な分だけしかコインを発行しない</strong>という原則。発行量は常に現金の範囲内に収まる。</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-action">出店料の10%をコイン原資に</div>
+            <div class="step-detail">朝市の出店料、その10%が自動的にコインの裏付け資金になる。出店者全員が参加する仕組みの土台。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-action">謎解きゲームでコインを配布</div>
+            <div class="step-detail">朝市内の謎解きをクリアした参加者に景品としてコインを渡す。受け取った人が価値を体験する最初の接触点。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-action">朝市の出店者で使える</div>
+            <div class="step-detail">受け取ったコインは朝市の出店ブースで使用可能。出店者もコインを受け取り、流通に参加する。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-action">協賛店舗でも使えるように拡大</div>
+            <div class="step-detail">将来的に地域の参加希望店舗でも使えるエコシステムへ。使える場所が増えるほどコインの価値と流通量も育つ。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <div class="step-action">QRコードで広告協賛を募る</div>
+            <div class="step-detail">コインにQRコードを印刷し、出店者・店舗の情報を載せる。この広告枠を任意の協賛として販売し、発行コストをまかなう。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mech-table">
+        <div class="mech-row">
+          <div class="mech-key">原資</div>
+          <div class="mech-val">出店料の<strong>10%</strong>を積み立て。現金裏付きなので損失リスクが低い。</div>
+        </div>
+        <div class="mech-row">
+          <div class="mech-key">コイン素材</div>
+          <div class="mech-val"><strong>木製 or 地域素材・アップサイクル素材</strong>を想定。素材自体がメッセージ。</div>
+        </div>
+        <div class="mech-row">
+          <div class="mech-key">QR広告</div>
+          <div class="mech-val">出店者情報を載せたQRをコインに印刷。協賛費が発行コストの補填になる。</div>
+        </div>
+        <div class="mech-row">
+          <div class="mech-key">換金</div>
+          <div class="mech-val">今後の検討事項。現金との交換レート・タイミングは設計が必要。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 WHY -->
+    <div class="section" id="why">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div class="section-title">
+          <small>WHY IT WORKS / なぜ成立するか</small>
+          リスクが低い理由
+        </div>
+      </div>
+
+      <p class="body-text">従来の「地域通貨」と違うのは<strong>現金裏付けがある</strong>点。発行量は常に現金の範囲内に収まるため、運営側の損失リスクが構造的に低い。</p>
+
+      <div class="highlight">
+        <p><strong>使われなかったコインは損失にならない。</strong> 原資として積み立てた現金がそのまま残るだけ。コインが流通すれば地域経済が回り、流通しなくても財務リスクはほぼゼロ。</p>
+      </div>
+
+      <p class="body-text">広告協賛のモデルも強みで、出店者が「自分の情報がコインに載る」ことで、流通を自分ごととして捉えやすくなる。💡 店舗オリジナルデザインコインを作ってもいいかも！</p>
+      <div class="caveat-note">損をする人がいない構造を先に作る、というのがポイントだと思う。</div>
+    </div>
+
+    <!-- 05 FAQ -->
+    <div class="section" id="faq">
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <div class="section-title">
+          <small>FAQ / よくある疑問</small>
+          今の段階で出てくる問い
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num" style="background:var(--amber-light);color:var(--ink);font-size:20px;">Q</div>
+          <div class="step-body">
+            <div class="step-action">コインの額面はいくらに設定する？</div>
+            <div class="step-detail">未定。出店料の10%から逆算して設定する必要がある。朝市の平均出店料・規模感から検討する。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:var(--amber-light);color:var(--ink);font-size:20px;">Q</div>
+          <div class="step-body">
+            <div class="step-action">出店者がコインを受け取った後、換金できる？</div>
+            <div class="step-detail">仕組みとして設計が必要。現金との交換レート・タイミングは今後の検討事項。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:var(--amber-light);color:var(--ink);font-size:20px;">Q</div>
+          <div class="step-body">
+            <div class="step-action">QRコードの協賛は強制？</div>
+            <div class="step-detail">任意。希望する出店者・店舗から広告費として協賛を募る形。最初は自由意思で参加できる。</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:var(--amber-light);color:var(--ink);font-size:20px;">Q</div>
+          <div class="step-body">
+            <div class="step-action">木製コインの製造コストは？</div>
+            <div class="step-detail">未調査。数量・素材・印刷方法によって変わる。試作品を作りながら見極める段階。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn">
+        <div class="warn-label">⚠ LEGAL NOTE</div>
+        <div class="warn-text"><strong>法的な位置づけは要確認。</strong> 資金決済法や地域通貨の規制について、専門家・行政・商工会への相談が必要。この企画書は現時点の構想をまとめたものであり、法的な問題を精査したものではない。</div>
+      </div>
+    </div>
+
+    <!-- 06 NEXT -->
+    <div class="section" id="next">
+      <div class="section-header">
+        <div class="section-num">06</div>
+        <div class="section-title">
+          <small>NEXT STEPS / 次にやること</small>
+          この企画を前に進めるために
+        </div>
+      </div>
+
+      <p class="body-text">まずこの企画書を朝市代表・企画メンバーで共有し、議論のたたき台とする。合意できる部分から動かしていく。</p>
+
+      <div class="next-grid">
+        <div class="next-card">
+          <div class="next-tag">CONFIRM</div>
+          <div class="next-title">朝市代表・運営との合意形成</div>
+          <div class="next-body">出店料10%をコイン原資とする仕組みについて議論する。</div>
+        </div>
+        <div class="next-card">
+          <div class="next-tag">DESIGN</div>
+          <div class="next-title">コインの素材・デザイン決定</div>
+          <div class="next-body">木製 or 地域素材。QRコードの印刷方法。額面設定。</div>
+        </div>
+        <div class="next-card">
+          <div class="next-tag">LEGAL</div>
+          <div class="next-title">法的位置づけの確認</div>
+          <div class="next-body">資金決済法の整理。行政や商工会への相談。</div>
+        </div>
+      </div>
+
+      <div class="note">
+        <div class="note-label">NOTE</div>
+        <div class="note-text">このドキュメントは Draft v0.1。内容は随時更新される前提で、まず動かすことを優先する。</div>
+      </div>
+
+    </div>
+
+  </div><!-- /content -->
+
+  <div class="divider"></div>
+
+  <div class="footer">
+    <div>
+      <div class="footer-sub">かつぬま朝市 / KATSUNUMA MORNING MARKET</div>
+      <div class="footer-sub" style="margin-top:4px;">Draft v0.1 — 2026</div>
+    </div>
+    <div class="footer-sub" style="margin-bottom:0;font-weight:700;color:var(--yellow);">Concept by Tomoko, Gakki &amp; Satomi</div>
+  </div>
+
+</div>
+</body>
+</html>
